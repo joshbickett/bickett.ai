@@ -153,22 +153,8 @@ export const About = () => {
               </Link>
               .
             </p>
-            {/*
-              <p>
-                If you're looking for guidance on AI strategy or building AI
-                agents, I offer{" "}
-                <Link
-                  href="https://calendly.com/bickett/ai-consulting"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  1-hour paid consultations.
-                </Link>{" "}
-              </p>
-            */}
+            
           </SectionContent>
-
-          <SubstackSubscribe inline />
 
           {/* Social links with icons */}
           <SocialLinks>
