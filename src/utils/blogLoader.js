@@ -3,6 +3,7 @@ import { parseFrontmatter } from "./markdown";
 export const loadBlogPosts = async () => {
   const blogPosts = [];
   const posts = [
+    "a-five-year-prediction-about-ai-labs.md",
     "selecting_a_model_based_on_stripe_conversion.md",
     "1000-for-brain-2025.md",
     "self-operating-computer-framework.md",
