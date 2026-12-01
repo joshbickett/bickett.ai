@@ -23,7 +23,7 @@ Meanwhile, much of the capital generated in one model cycle has to be reinvested
 
 This is great for consumers but makes sustained high margins difficult for the labs.
 
-According to a16z, AI spending follows a power law. The top 1% of paying users account for roughly 20% of consumer AI spending.
+According to [a16z](https://a16z.com/100-gen-ai-apps-7/), AI spending follows a power law. The top 1% of paying users account for roughly 20% of consumer AI spending.
 
 In my experience, these high-spending users are among the most model-agnostic.
 
