@@ -4,7 +4,7 @@ import { parseFrontmatter } from "../src/utils/markdown.js";
 export const origin = "https://www.joshbickett.com";
 export const author = "Josh Bickett";
 export const bio =
-  "CEO of OthersideAI, the company behind HyperWrite. Creator of Self-Operating Computer. Experiments with AI agents, writing and software.";
+  "Josh Bickett, CEO of OthersideAI, created Self-Operating Computer in 2023, one of the first open-source computer-use agents powered by GPT-4 Vision.";
 export const social = {
   X: "https://x.com/josh_bickett",
   GitHub: "https://github.com/joshbickett",
