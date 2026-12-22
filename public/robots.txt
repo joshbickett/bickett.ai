@@ -3,7 +3,7 @@ User-agent: *
 Allow: /
 
 # Sitemap
-Sitemap: https://joshbickett.com/sitemap.xml
+Sitemap: https://www.joshbickett.com/sitemap.xml
 
 # Allow crawling of blog posts and assets
 Allow: /blog/

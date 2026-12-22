@@ -5,6 +5,8 @@
   "dependencies": {
     "@emotion/react": "^11.11.0",
     "@emotion/styled": "^11.11.0",
+    "@fontsource-variable/dm-sans": "^5.3.1",
+    "@fontsource-variable/newsreader": "^5.3.1",
     "@mui/icons-material": "^5.8.4",
     "@mui/material": "^5.10.1",
     "@testing-library/jest-dom": "^5.16.5",
@@ -24,15 +26,17 @@
     "remark-parse": "^11.0.0",
     "remark-stringify": "^11.0.0",
     "serve": "^14.2.5",
+    "tsx": "^4.23.16",
     "web-vitals": "^2.1.4"
   },
   "scripts": {
-    "start": "react-scripts start",
-    "build": "react-scripts build",
-    "test": "react-scripts test",
+    "start": "npm run build && serve build",
+    "build": "react-scripts build && tsx scripts/build.jsx",
+    "test": "npm run build && node --test scripts/site.test.mjs",
     "eject": "react-scripts eject",
-    "dev": "react-scripts start",
-    "heroku-postbuild": "npm run build"
+    "dev": "npm start",
+    "heroku-postbuild": "npm run build",
+    "preview": "tsx scripts/preview.jsx"
   },
   "eslintConfig": {
     "extends": [
@@ -51,5 +55,9 @@
       "last 1 firefox version",
       "last 1 safari version"
     ]
+  },
+  "devDependencies": {
+    "jsdom": "^16.7.0",
+    "serve-handler": "^6.1.6"
   }
 }
