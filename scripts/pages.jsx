@@ -189,12 +189,9 @@ export function Home({ demos, posts }) {
           <p>
             I’m the CEO of{" "}
             <a href="https://www.hyperwriteai.com/">OthersideAI</a>, the company
-            behind HyperWrite. In 2023, I built{" "}
-            <a href="/computer-use">
-              one of the first open-source computer-use agents
-            </a>{" "}
-            powered by GPT-4 Vision. I write about my experiments with AI
-            agents.
+            behind HyperWrite. I created the{" "}
+            <a href="/computer-use">first open-source computer-use agent</a> in
+            2023. I write about my experiments with AI agents.
           </p>
           <div className="social">
             {Object.entries(social).map(([name, url]) => {

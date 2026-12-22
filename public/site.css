@@ -224,9 +224,6 @@ h1 + .gallery,
 .cover img.mona-lisa {
   object-position: 50% 21%;
 }
-.cover img.starry-night {
-  object-position: 50% 41%;
-}
 .play {
   gap: 6px;
   background: rgba(17, 16, 15, 0.84);
