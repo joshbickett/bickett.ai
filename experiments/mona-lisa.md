@@ -10,6 +10,6 @@ duration: "75.2"
 ---
 GPT-6.3 placed 55,759 strokes on the canvas and wrote the music in Python.
 
-Creating this moved me. It made me feel connected to the enigmatic mind of the AI.
+This moved me. It made me feel connected to the enigmatic mind of the AI.
 
 Inspired by the great Leonardo da Vinci.
