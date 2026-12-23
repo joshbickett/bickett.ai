@@ -232,14 +232,11 @@ export function Home({ demos, posts }) {
   );
 }
 export function Projects({ demos }) {
-  // Feature the two computer projects here without changing the homepage order.
-  const priority = { "computer-use": 2, "generative-computer": 1 };
   const gallery = [
-    ...demos.toSorted(
-      (a, b) => (priority[b.slug] ?? 0) - (priority[a.slug] ?? 0)
-    ),
+    ...demos,
     {
       route: "/which-is-ai",
+      date: "2022-11",
       title: "Which Is AI?",
       description: "Five photos and one AI image. Can you spot it?",
       image: "/which/cover.jpg",
@@ -247,12 +244,13 @@ export function Projects({ demos }) {
     },
     {
       route: "/makememe-ai",
+      date: "2021-12-29",
       title: "makememe.ai",
       description: "Turning a sentence into a meme with AI in 2021.",
       image: "/demos/makememe.jpg",
       alt: "An example from the original makememe.ai demo",
     },
-  ];
+  ].sort((a, b) => a.date.localeCompare(b.date));
   return (
     <>
       <h1>Projects</h1>

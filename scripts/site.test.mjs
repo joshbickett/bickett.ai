@@ -202,13 +202,32 @@ test("Projects keeps the product list and full gallery together and replaces /ex
         path.startsWith("/demos/") ||
         ["/computer-use", "/which-is-ai", "/makememe-ai"].includes(path)
     );
-  assert.deepEqual(paths.slice(0, 2), [
-    "/computer-use",
-    "/demos/generative-computer",
-  ]);
-  assert.deepEqual([...paths].sort(), expected.sort());
+  // Check the gallery against the dates published on the individual pages.
+  const dates = new Map(
+    expected.map((path) => {
+      const page = new JSDOM(read("build" + path + ".html")).window.document;
+      const date =
+        page.querySelector("main time")?.dateTime ??
+        JSON.parse(
+          page.querySelector('script[type="application/ld+json"]').textContent
+        )["@graph"][2].mainEntity.dateCreated;
+      assert.ok(date, path);
+      return [path, date];
+    })
+  );
+  expected.sort((a, b) => dates.get(a).localeCompare(dates.get(b)));
+  assert.deepEqual(paths, expected);
   assert.ok(cards.every((card) => card.querySelector("img")?.alt));
-  assert.equal(home.querySelectorAll(".gallery .entry").length, 2);
+  const recent = expected
+    .filter((path) => path.startsWith("/demos/") || path === "/computer-use")
+    .sort((a, b) => dates.get(b).localeCompare(dates.get(a)))
+    .slice(0, 2);
+  assert.deepEqual(
+    [...home.querySelectorAll(".gallery .entry")].map((a) =>
+      a.getAttribute("href")
+    ),
+    recent
+  );
   assert.ok(home.querySelector('.section-title a[href="/projects"]'));
   assert.ok(home.querySelector('a[href*="venturebeat.com"]'));
   assert.ok(home.querySelector('a[href*="developers.openai.com/cookbook"]'));
