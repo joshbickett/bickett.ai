@@ -65,11 +65,18 @@ test("every public URL returns its own text, links, title, canonical and structu
       doc.querySelector('script[type="application/ld+json"]').textContent
     )["@graph"];
     assert.equal(graph[0].jobTitle, "CEO");
-    if (doc.querySelector("video"))
-      assert.equal(
-        graph[2].mainEntity.contentUrl,
-        doc.querySelector("video").src
+    const video = doc.querySelector("video");
+    if (video) {
+      const metadata = graph[2].mainEntity;
+      assert.equal(metadata["@type"], "VideoObject", url);
+      assert.equal(metadata.contentUrl, video.src, url);
+      assert.match(
+        metadata.uploadDate,
+        /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/,
+        url
       );
+      assert.ok(Number.isFinite(Date.parse(metadata.uploadDate)), url);
+    }
     for (const el of doc.querySelectorAll(
       'a[href^="/"],img[src^="/"],video[poster]'
     )) {

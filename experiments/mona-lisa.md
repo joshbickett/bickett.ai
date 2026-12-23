@@ -1,6 +1,7 @@
 ---
 title: "The Mona Lisa in Paint"
 date: "2026-12-18"
+uploadDate: "2026-12-18T17:13:45Z"
 description: "GPT-6.3 placed 55,759 strokes on the canvas and wrote the music in Python."
 image: "/demos/mona-frame.jpg"
 alt: "A close view of the Mona Lisa taking shape in JS Paint"

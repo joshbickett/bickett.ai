@@ -208,6 +208,16 @@ for (const [i, d] of demos.entries()) {
     )
   )
     throw new Error("Missing demo media or source for " + d.route);
+  if (d.video) {
+    const published = new Date(d.uploadDate);
+    if (
+      !Number.isFinite(published.getTime()) ||
+      published.toISOString().slice(0, 19) + "Z" !== d.uploadDate
+    )
+      throw new Error(
+        "Expected video uploadDate in UTC (YYYY-MM-DDTHH:mm:ssZ) for " + d.route
+      );
+  }
   const media = d.video
     ? {
         mainEntity: {
@@ -215,7 +225,7 @@ for (const [i, d] of demos.entries()) {
           name: d.title,
           description: d.description,
           thumbnailUrl: origin + d.image,
-          uploadDate: d.date,
+          uploadDate: d.uploadDate,
           duration: "PT" + d.duration + "S",
           contentUrl: d.video,
           creator: { "@id": person["@id"] },

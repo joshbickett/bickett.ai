@@ -1,6 +1,7 @@
 ---
 title: "Self-Operating Computer"
 date: "2023-11-27"
+uploadDate: "2023-11-27T14:17:09Z"
 description: "An open-source framework that lets a vision model operate a computer with a mouse and keyboard."
 image: "/demos/soc.jpg"
 alt: "GPT-4 Vision writing a poem about open source in Google Docs"

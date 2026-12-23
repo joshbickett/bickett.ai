@@ -1,6 +1,7 @@
 ---
 title: "Multimodal Gamer"
 date: "2024-03-17"
+uploadDate: "2024-03-17T15:39:53Z"
 description: "GPT-4 Vision plays the opening moves of a chess game using a keyboard."
 image: "/demos/gamer.jpg"
 alt: "A Chess.com board beside the terminal showing the model’s moves"
