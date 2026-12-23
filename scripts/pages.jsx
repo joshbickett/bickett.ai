@@ -250,7 +250,7 @@ export function Projects({ demos }) {
       image: "/demos/makememe.jpg",
       alt: "An example from the original makememe.ai demo",
     },
-  ].sort((a, b) => a.date.localeCompare(b.date));
+  ].sort((a, b) => b.date.localeCompare(a.date));
   return (
     <>
       <h1>Projects</h1>

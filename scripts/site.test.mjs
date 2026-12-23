@@ -202,7 +202,7 @@ test("Projects keeps the product list and full gallery together and replaces /ex
         path.startsWith("/demos/") ||
         ["/computer-use", "/which-is-ai", "/makememe-ai"].includes(path)
     );
-  // Check the gallery against the dates published on the individual pages.
+  // Expect newest first, using the dates published on the individual pages.
   const dates = new Map(
     expected.map((path) => {
       const page = new JSDOM(read("build" + path + ".html")).window.document;
@@ -215,12 +215,11 @@ test("Projects keeps the product list and full gallery together and replaces /ex
       return [path, date];
     })
   );
-  expected.sort((a, b) => dates.get(a).localeCompare(dates.get(b)));
+  expected.sort((a, b) => dates.get(b).localeCompare(dates.get(a)));
   assert.deepEqual(paths, expected);
   assert.ok(cards.every((card) => card.querySelector("img")?.alt));
   const recent = expected
     .filter((path) => path.startsWith("/demos/") || path === "/computer-use")
-    .sort((a, b) => dates.get(b).localeCompare(dates.get(a)))
     .slice(0, 2);
   assert.deepEqual(
     [...home.querySelectorAll(".gallery .entry")].map((a) =>
