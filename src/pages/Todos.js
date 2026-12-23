@@ -156,7 +156,7 @@ export const Todos = ({ isMobile }) => {
       <PageContainer>
         <NavigationBar isMobile={isMobile}>
           <NavItem href="/">Home</NavItem>
-          <NavItem href="/projects">Research & Projects</NavItem>
+          <NavItem href="/projects">Projects</NavItem>
           <NavItem href="/blog">Blog</NavItem>
           <NavItem href="/todos" active>
             Public TODOs
@@ -185,7 +185,7 @@ export const Todos = ({ isMobile }) => {
     <PageContainer>
       <NavigationBar isMobile={isMobile}>
         <NavItem href="/">Home</NavItem>
-        <NavItem href="/projects">Research & Projects</NavItem>
+        <NavItem href="/projects">Projects</NavItem>
         <NavItem href="/blog">Blog</NavItem>
         <NavItem href="/todos" active>
           Public TODOs

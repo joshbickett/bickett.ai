@@ -21,7 +21,6 @@ import {
   Article,
   Projects,
   Writing,
-  Demos,
   MakeMeme,
 } from "./pages.jsx";
 import { WhichIsAI } from "./which-is-ai.jsx";
@@ -157,8 +156,8 @@ publish(
 publish(
   "/projects",
   "Projects",
-  "Open-source projects, companies and published work by Josh Bickett.",
-  <Projects />
+  "Products, AI experiments and open-source projects by Josh Bickett, including HyperWrite and Self-Operating Computer.",
+  <Projects demos={demos} />
 );
 publish(
   "/blog",
@@ -175,38 +174,11 @@ publish(
   { "@type": "Blog", author: { "@id": person["@id"] } }
 );
 publish(
-  "/experiments",
-  "Experiments",
-  "Games, recordings and notes from Josh Bickett’s experiments with AI.",
-  <>
-    <h1>Experiments</h1>
-    <Demos
-      demos={[
-        ...demos,
-        {
-          route: "/which-is-ai",
-          title: "Which Is AI?",
-          description: "Five photos and one AI image. Can you spot it?",
-          image: "/which/cover.jpg",
-          alt: "A round of the Which Is AI? image guessing game",
-        },
-        {
-          route: "/makememe-ai",
-          title: "makememe.ai",
-          description: "Turning a sentence into a meme with AI in 2021.",
-          image: "/demos/makememe.jpg",
-          alt: "An example from the original makememe.ai demo",
-        },
-      ]}
-    />
-  </>
-);
-publish(
   "/which-is-ai",
   "Which Is AI? — AI Image Guessing Game",
   "Play Josh Bickett’s 2022 game Which Is AI? Spot the AI-generated image among five real photographs and see how long you can keep your streak going.",
   <WhichIsAI />,
-  "/experiments",
+  "/projects",
   {
     mainEntity: {
       "@type": "Game",
@@ -228,7 +200,7 @@ publish(
   "makememe.ai — AI Meme Generator",
   "Josh Bickett’s 2021 AI meme generator turned a sentence into a meme. See the original demo, Product Hunt launch and Python source code.",
   <MakeMeme />,
-  "/experiments",
+  "/projects",
   {
     mainEntity: {
       "@type": "SoftwareSourceCode",
@@ -306,7 +278,7 @@ for (const [i, d] of demos.entries()) {
     d.title,
     d.description,
     <Article item={d} experiment next={demos[(i + 1) % demos.length]} />,
-    "/experiments",
+    "/projects",
     media,
     d.image
   );

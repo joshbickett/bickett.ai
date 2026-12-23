@@ -3,7 +3,7 @@ import { NavigationBarContainer } from "../styles/pageStyles";
 
 export const NavigationBar = ({ active, isMobile }) => {
   const pages = [
-    { name: "About", url: "/" },
+    { name: "Home", url: "/" },
     { name: "Projects", url: "/projects" },
     { name: "Blog", url: "/blog" },
     // { name: "GitHub", url: "https://github.com/joshbickett/" },

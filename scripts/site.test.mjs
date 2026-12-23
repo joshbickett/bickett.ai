@@ -57,9 +57,25 @@ test("every public URL returns its own text, links, title, canonical and structu
     assert.equal(doc.querySelector('meta[property="og:url"]').content, url);
     assert.ok(!titles.has(doc.title), doc.title);
     titles.add(doc.title);
-    assert.ok(
-      doc.querySelector("main h1") && doc.querySelector('nav a[href="/blog"]')
+    assert.ok(doc.querySelector("main h1"));
+    const links = [...doc.querySelectorAll("header nav a")];
+    assert.deepEqual(
+      links.map((a) => [a.textContent, a.getAttribute("href")]),
+      [
+        ["Home", "/"],
+        ["Projects", "/projects"],
+        ["Blog", "/blog"],
+      ]
     );
+    const path = new URL(url).pathname;
+    const active =
+      path === "/" ? "/" : path.startsWith("/blog") ? "/blog" : "/projects";
+    assert.equal(
+      doc.querySelector('nav a[aria-current="page"]').getAttribute("href"),
+      active,
+      url
+    );
+    assert.equal(doc.querySelector('a[href="/experiments"]'), null, url);
     assert.ok(doc.querySelector("main").textContent.length > 80);
     const graph = JSON.parse(
       doc.querySelector('script[type="application/ld+json"]').textContent
@@ -162,12 +178,47 @@ test("a new Markdown post appears without editing a registry", () => {
   }
 });
 
-test("both original domains have local destinations, linked from the site", async () => {
+test("Projects keeps the product list and full gallery together and replaces /experiments", async () => {
+  const legacy = await request("/experiments");
+  assert.equal(legacy.status, 301);
+  assert.equal(legacy.headers.Location, "/projects");
+  assert.ok(!urls.includes(base + "/experiments"));
+  const doc = new JSDOM((await request("/projects")).html).window.document;
+  const home = new JSDOM((await request("/")).html).window.document;
+  assert.deepEqual(
+    [...doc.querySelectorAll("main h2")].map((h) => h.textContent),
+    ["Products", "Experiments & Open Source"]
+  );
+  assert.deepEqual(
+    [...doc.querySelectorAll("#products li b")].map((b) => b.textContent),
+    ["HyperWrite", "Autocomplete.dev", "Unhobble"]
+  );
+  const cards = [...doc.querySelectorAll("#experiments .entry")];
+  const paths = cards.map((a) => a.getAttribute("href"));
+  const expected = urls
+    .map((url) => new URL(url).pathname)
+    .filter(
+      (path) =>
+        path.startsWith("/demos/") ||
+        ["/computer-use", "/which-is-ai", "/makememe-ai"].includes(path)
+    );
+  assert.deepEqual(paths.slice(0, 2), [
+    "/computer-use",
+    "/demos/generative-computer",
+  ]);
+  assert.deepEqual([...paths].sort(), expected.sort());
+  assert.ok(cards.every((card) => card.querySelector("img")?.alt));
+  assert.equal(home.querySelectorAll(".gallery .entry").length, 2);
+  assert.ok(home.querySelector('.section-title a[href="/projects"]'));
+  assert.ok(home.querySelector('a[href*="venturebeat.com"]'));
+  assert.ok(home.querySelector('a[href*="developers.openai.com/cookbook"]'));
+});
+
+test("both original domains have local destinations linked from Projects", async () => {
+  const projects = (await request("/projects")).html;
   for (const path of ["/which-is-ai", "/makememe-ai"]) {
     assert.ok(urls.includes(base + path));
-    for (const index of ["/experiments", "/projects"]) {
-      assert.ok((await request(index)).html.includes('href="' + path + '"'));
-    }
+    assert.ok(projects.includes('href="' + path + '"'));
   }
   const launch = (await request("/makememe-ai")).html;
   for (const href of [

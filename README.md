@@ -21,7 +21,7 @@ The date is a calendar day. The next build generates the article at `/blog/compu
 
 Use an existing file in `experiments` as a template. Include a title, date, short description, source link, local image path and alt text. For a video, provide its URL, duration in seconds and first publication time in UTC, for example `uploadDate: "2023-11-27T14:17:09Z"`. Keep `date` as the calendar day shown on the page. Animated images only need the `animation` URL in place of the video fields.
 
-Save the cover under `public/demos`. Use original media with appropriate rights and verify each recording plays. The site creates a page under `/demos` using the filename. The project history keeps its dedicated `/computer-use` address. The two most recent experiments appear on the homepage.
+Save the cover under `public/demos`. Use original media with appropriate rights and verify each recording plays. The site creates a page under `/demos` using the filename. The project history keeps its dedicated `/computer-use` address. The two most recent experiments appear on the homepage. The full gallery is on `/projects` below Products. The old `/experiments` URL redirects there permanently.
 
 ## Build and review
 

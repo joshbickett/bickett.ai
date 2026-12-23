@@ -3,7 +3,7 @@ import Markdown from "react-markdown";
 import gfm from "remark-gfm";
 import { FaGithub, FaYoutube, FaLinkedin } from "react-icons/fa";
 import { SiSubstack, SiX } from "react-icons/si";
-import { author, social, retrospective, cookbook } from "./content.mjs";
+import { author, social, retrospective } from "./content.mjs";
 
 const icons = {
   X: SiX,
@@ -14,9 +14,8 @@ const icons = {
 };
 const nav = {
   "/": "Home",
-  "/experiments": "Experiments",
-  "/blog": "Blog",
   "/projects": "Projects",
+  "/blog": "Blog",
 };
 const stamp = (date) =>
   new Date(date).toLocaleDateString("en-US", {
@@ -99,7 +98,7 @@ export function Writing({ posts }) {
     </ul>
   );
 }
-export function Demos({ demos }) {
+function Demos({ demos }) {
   return (
     <div className="gallery">
       {demos.map((d) => (
@@ -217,74 +216,51 @@ export function Home({ demos, posts }) {
         <span>Latest post</span>
         <a href={posts[0].route}>{posts[0].title} →</a>
       </div>
-      <Section title="Experiments" to="/experiments" more="View all">
+      <Section title="Projects" to="/projects" more="View all">
         <Demos demos={demos.slice(0, 2)} />
       </Section>
       <Section id="blog" title="Blog" to="/blog" more="All posts">
         <Writing posts={posts.slice(0, 5)} />
       </Section>
-      <Section title="What I’m building" to="/projects" more="Projects">
+      <Section title="What I’m building">
         <Work />
       </Section>
-      <Section title="Press & contributions">
+      <Section title="Press & Contributions">
         <Press />
       </Section>
     </>
   );
 }
-export function Projects() {
+export function Projects({ demos }) {
+  // Feature the two computer projects here without changing the homepage order.
+  const priority = { "computer-use": 2, "generative-computer": 1 };
+  const gallery = [
+    ...demos.toSorted(
+      (a, b) => (priority[b.slug] ?? 0) - (priority[a.slug] ?? 0)
+    ),
+    {
+      route: "/which-is-ai",
+      title: "Which Is AI?",
+      description: "Five photos and one AI image. Can you spot it?",
+      image: "/which/cover.jpg",
+      alt: "A round of the Which Is AI? image guessing game",
+    },
+    {
+      route: "/makememe-ai",
+      title: "makememe.ai",
+      description: "Turning a sentence into a meme with AI in 2021.",
+      image: "/demos/makememe.jpg",
+      alt: "An example from the original makememe.ai demo",
+    },
+  ];
   return (
     <>
       <h1>Projects</h1>
-      <Section title="Products">
+      <Section id="products" title="Products">
         <Work />
       </Section>
-      <Section title="Research & open source">
-        <ul className="rows">
-          {[
-            [
-              "/computer-use",
-              "Self-Operating Computer",
-              "The original demo and project history",
-            ],
-            [
-              "/demos/generative-computer",
-              "Generative Computer",
-              "Interfaces generated on demand",
-            ],
-            [
-              "/demos/multimodal-gamer",
-              "Multimodal Gamer",
-              "Playing games by looking at the screen",
-            ],
-            [
-              "/which-is-ai",
-              "Which Is AI?",
-              "Play the 2022 image guessing game",
-            ],
-            [
-              "/makememe-ai",
-              "makememe.ai",
-              "Making memes from a sentence in 2021",
-            ],
-            [
-              cookbook,
-              "Model evaluation",
-              "Choosing a model using paid conversions",
-            ],
-          ].map(([url, name, desc]) => (
-            <li key={url}>
-              <a href={url}>
-                <b>{name}</b>
-                <span>{desc}</span>
-                <span>→</span>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </Section>
-      <Section title="Press & contributions">
-        <Press />
+      <Section id="experiments" title="Experiments & Open Source">
+        <Demos demos={gallery} />
       </Section>
     </>
   );
@@ -292,11 +268,11 @@ export function Projects() {
 export function Article({ item, experiment = false, next }) {
   const { date, title, content, image, video, animation, alt, source, route } =
     item;
-  const back = experiment ? "/experiments" : "/blog";
+  const back = experiment ? "/projects" : "/blog";
   return (
     <article>
       <a className="back" href={back}>
-        ← {experiment ? "All experiments" : "Back to blog"}
+        ← {experiment ? "All projects" : "Back to blog"}
       </a>
       <h1>{title}</h1>
       <div className="by">
@@ -343,7 +319,7 @@ export function Article({ item, experiment = false, next }) {
         </p>
       )}
       <a className="back" href={back}>
-        ← {experiment ? "All experiments" : "Back to blog"}
+        ← {experiment ? "All projects" : "Back to blog"}
       </a>
     </article>
   );
@@ -352,8 +328,8 @@ export function Article({ item, experiment = false, next }) {
 export function MakeMeme() {
   return (
     <article>
-      <a className="back" href="/experiments">
-        ← All experiments
+      <a className="back" href="/projects">
+        ← All projects
       </a>
       <h1>makememe.ai</h1>
       <div className="by">
@@ -401,8 +377,8 @@ export function MakeMeme() {
           .
         </p>
       </div>
-      <a className="back" href="/experiments">
-        ← All experiments
+      <a className="back" href="/projects">
+        ← All projects
       </a>
     </article>
   );

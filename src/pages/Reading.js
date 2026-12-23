@@ -170,7 +170,7 @@ export const Reading = ({ isMobile }) => {
       <PageContainer>
         <NavigationBar isMobile={isMobile}>
           <NavItem href="/">Home</NavItem>
-          <NavItem href="/projects">Research & Projects</NavItem>
+          <NavItem href="/projects">Projects</NavItem>
           <NavItem href="/blog">Blog</NavItem>
           <NavItem href="/todos">Public TODOs</NavItem>
           <NavItem
@@ -196,7 +196,7 @@ export const Reading = ({ isMobile }) => {
     <PageContainer>
       <NavigationBar isMobile={isMobile}>
         <NavItem href="/">Home</NavItem>
-        <NavItem href="/projects">Research & Projects</NavItem>
+        <NavItem href="/projects">Projects</NavItem>
         <NavItem href="/blog">Blog</NavItem>
         <NavItem href="/todos">Public TODOs</NavItem>
         <NavItem href="/reading" active>

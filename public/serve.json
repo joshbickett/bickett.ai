@@ -1,1 +1,8 @@
-{"cleanUrls":true,"directoryListing":false,"trailingSlash":false}
+{
+  "cleanUrls": true,
+  "directoryListing": false,
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/experiments", "destination": "/projects", "type": 301 }
+  ]
+}
