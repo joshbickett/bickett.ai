@@ -30,3 +30,9 @@ Use Node 24 and npm. Run `npm ci` then `npm test` to build and check the site, i
 For local development, `npm start` builds and serves the site. Rebuild after changes. The production build uses `npm run build` and the existing Heroku postbuild hook. The Procfile serves the build directory using clean URLs. Avoid an SPA fallback because missing posts must return a real 404.
 
 The portraits come from the existing site. Experiment covers are frames from the recordings linked in each experiment. DM Sans and Newsreader are distributed with their font licenses.
+
+## Archived projects
+
+The 2021 makememe.ai page links to the [Product Hunt launch](https://www.producthunt.com/products/makememe-ai?launch=makememe-ai), the original [demo](https://www.youtube.com/watch?v=wZ6KCDAcKws) and the Python implementation. Its cover is the demo thumbnail. No model or database is required.
+
+[Which Is AI?](https://github.com/joshbickett/whichisai) uses the original robot and game rules with a new local image deck. The original MIT notice is in `public/which/LICENSE.txt`. Each theme in `scripts/which-is-ai.json` needs at least five distinct photos and one generated image. Keep images at 360 × 240 WebP, named by ID under `public/which`. Photos are from [Unsplash](https://unsplash.com/license) via Lorem Picsum and [StockSnap](https://stocksnap.io/license) via Openverse. The deck records each photo’s author and source. The generated images were created for this edition with OpenAI. Guest scores stay in the browser.

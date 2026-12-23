@@ -161,3 +161,74 @@ test("a new Markdown post appears without editing a registry", () => {
     rmSync(dir, { recursive: true, force: true });
   }
 });
+
+test("both original domains have local destinations, linked from the site", async () => {
+  for (const path of ["/which-is-ai", "/makememe-ai"]) {
+    assert.ok(urls.includes(base + path));
+    for (const index of ["/experiments", "/projects"]) {
+      assert.ok((await request(index)).html.includes('href="' + path + '"'));
+    }
+  }
+  const launch = (await request("/makememe-ai")).html;
+  for (const href of [
+    "https://www.producthunt.com/products/makememe-ai?launch=makememe-ai",
+    "https://github.com/joshbickett/makememe_ai",
+    "https://www.youtube.com/watch?v=wZ6KCDAcKws",
+  ]) {
+    assert.ok(launch.includes('href="' + href + '"'));
+  }
+});
+
+test("Which Is AI has complete, credited rounds, awards one point per guess and resets on a miss", async () => {
+  const { window } = new JSDOM((await request("/which-is-ai")).html, {
+    url: base + "/which-is-ai",
+    runScripts: "outside-only",
+  });
+  const doc = window.document;
+  const deck = JSON.parse(
+    doc.querySelector('script[type="application/json"]').textContent
+  );
+  const ids = new Set();
+  const answers = new Set();
+  for (const { generated, photos } of deck) {
+    assert.ok(generated.length && photos.length >= 5);
+    for (const photo of photos) {
+      assert.ok(photo.photographer);
+      assert.match(photo.source, /^https:\/\/(unsplash\.com|stocksnap\.io)\//);
+    }
+    for (const image of [...generated, ...photos]) {
+      assert.ok(image.alt && !ids.has(image.id));
+      ids.add(image.id);
+      const file = readFileSync("build/which/" + image.id + ".webp");
+      assert.equal(file.toString("ascii", 8, 12), "WEBP");
+    }
+    generated.forEach(({ id }) => answers.add(id));
+  }
+  window.eval(read("build/which/game.js"));
+  const next = doc.querySelector("[data-next]");
+  const theme = () => doc.querySelector("[data-theme]").textContent;
+  const first = theme();
+  for (const correct of [true, false]) {
+    const images = [...doc.querySelectorAll(".which-grid img")];
+    assert.equal(new Set(images.map((img) => img.src)).size, 6);
+    const isAI = (img) => answers.has(img.src.split("/").pop().split(".")[0]);
+    assert.equal(images.filter(isAI).length, 1);
+    assert.equal(doc.querySelectorAll(".which-grid button:enabled").length, 0);
+    for (const img of images) img.dispatchEvent(new window.Event("load"));
+    await new Promise(setImmediate);
+    const button = images.find((img) => isAI(img) === correct).parentNode;
+    button.click();
+    button.click();
+    assert.equal(
+      doc.querySelector("[data-score]").textContent,
+      correct ? "1" : "0"
+    );
+    assert.equal(doc.querySelector("[data-best]").textContent, "1");
+    assert.equal(doc.querySelectorAll(".which-grid a").length, 5);
+    assert.ok(isAI(doc.querySelector(".is-ai img")));
+    assert.ok(!next.hidden);
+    next.click();
+    if (correct) assert.notEqual(theme(), first);
+  }
+  window.close();
+});

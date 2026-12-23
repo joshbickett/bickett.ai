@@ -258,6 +258,16 @@ export function Projects() {
               "Playing games by looking at the screen",
             ],
             [
+              "/which-is-ai",
+              "Which Is AI?",
+              "Play the 2022 image guessing game",
+            ],
+            [
+              "/makememe-ai",
+              "makememe.ai",
+              "Making memes from a sentence in 2021",
+            ],
+            [
               cookbook,
               "Model evaluation",
               "Choosing a model using paid conversions",
@@ -334,6 +344,65 @@ export function Article({ item, experiment = false, next }) {
       )}
       <a className="back" href={back}>
         ← {experiment ? "All experiments" : "Back to blog"}
+      </a>
+    </article>
+  );
+}
+
+export function MakeMeme() {
+  return (
+    <article>
+      <a className="back" href="/experiments">
+        ← All experiments
+      </a>
+      <h1>makememe.ai</h1>
+      <div className="by">
+        <a href="/">{author}</a> ·{" "}
+        <time dateTime="2021-12-29">Dec 29, 2021</time> ·{" "}
+        <a href="https://www.producthunt.com/products/makememe-ai?launch=makememe-ai">
+          #1 Product of the Day on Product Hunt ↗
+        </a>
+      </div>
+      <div className="prose">
+        <p>
+          A friend asked if I could teach AI to make memes. I built makememe.ai
+          so you could describe a joke in a sentence and get a finished meme a
+          few seconds later.
+        </p>
+        <a
+          className="cover"
+          style={{ display: "block", aspectRatio: "16/9" }}
+          href="https://www.youtube.com/watch?v=wZ6KCDAcKws"
+        >
+          <img
+            src="/demos/makememe.jpg"
+            alt="An example from makememe.ai comparing making memes alone and making them with AI"
+          />
+          <span className="play">▶ Watch the original demo ↗</span>
+        </a>
+        <p>
+          The model first matched your description to a meme template, then
+          split the joke into captions. Python placed the text on the image. By
+          the third day, people had made over 15,000 memes.
+        </p>
+        <p>
+          I{" "}
+          <a href="https://joshbickett.medium.com/making-memes-with-ai-db3332fc00ac">
+            wrote about the launch
+          </a>
+          , put the{" "}
+          <a href="https://github.com/joshbickett/makememe_ai">
+            code on GitHub
+          </a>{" "}
+          and published a{" "}
+          <a href="https://medium.com/data-science/how-to-make-memes-with-ai-in-python-986944bce5b4">
+            Python walkthrough
+          </a>
+          .
+        </p>
+      </div>
+      <a className="back" href="/experiments">
+        ← All experiments
       </a>
     </article>
   );

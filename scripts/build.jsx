@@ -15,7 +15,16 @@ import {
   documents,
   cookbook,
 } from "./content.mjs";
-import { Layout, Home, Article, Projects, Writing, Demos } from "./pages.jsx";
+import {
+  Layout,
+  Home,
+  Article,
+  Projects,
+  Writing,
+  Demos,
+  MakeMeme,
+} from "./pages.jsx";
+import { WhichIsAI } from "./which-is-ai.jsx";
 
 const posts = documents("public/blog", "/blog");
 const demos = documents("experiments", "/demos");
@@ -51,7 +60,8 @@ function publish(
   body,
   active = route,
   extra = {},
-  image = "/me.png"
+  image = "/me.png",
+  resources = null
 ) {
   const url = origin + route;
   const fullTitle = title + " | " + author;
@@ -90,6 +100,7 @@ function publish(
           href="/rss.xml"
         />
         <link rel="stylesheet" href="/site.css" />
+        {resources}
         <meta property="og:title" content={fullTitle} />
         <meta property="og:description" content={description} />
         <meta property="og:image" content={origin + image} />
@@ -166,11 +177,69 @@ publish(
 publish(
   "/experiments",
   "Experiments",
-  "Recordings and notes from Josh Bickett’s experiments with multimodal AI.",
+  "Games, recordings and notes from Josh Bickett’s experiments with AI.",
   <>
     <h1>Experiments</h1>
-    <Demos demos={demos} />
+    <Demos
+      demos={[
+        ...demos,
+        {
+          route: "/which-is-ai",
+          title: "Which Is AI?",
+          description: "Five photos and one AI image. Can you spot it?",
+          image: "/which/cover.jpg",
+          alt: "A round of the Which Is AI? image guessing game",
+        },
+        {
+          route: "/makememe-ai",
+          title: "makememe.ai",
+          description: "Turning a sentence into a meme with AI in 2021.",
+          image: "/demos/makememe.jpg",
+          alt: "An example from the original makememe.ai demo",
+        },
+      ]}
+    />
   </>
+);
+publish(
+  "/which-is-ai",
+  "Which Is AI? — AI Image Guessing Game",
+  "Play Josh Bickett’s 2022 game Which Is AI? Spot the AI-generated image among five real photographs and see how long you can keep your streak going.",
+  <WhichIsAI />,
+  "/experiments",
+  {
+    mainEntity: {
+      "@type": "Game",
+      name: "Which Is AI?",
+      url: origin + "/which-is-ai",
+      image: origin + "/which/cover.jpg",
+      creator: { "@id": person["@id"] },
+      dateCreated: "2022-11",
+    },
+  },
+  "/which/cover.jpg",
+  <>
+    <link rel="stylesheet" href="/which/game.css" />
+    <script defer src="/which/game.js" />
+  </>
+);
+publish(
+  "/makememe-ai",
+  "makememe.ai — AI Meme Generator",
+  "Josh Bickett’s 2021 AI meme generator turned a sentence into a meme. See the original demo, Product Hunt launch and Python source code.",
+  <MakeMeme />,
+  "/experiments",
+  {
+    mainEntity: {
+      "@type": "SoftwareSourceCode",
+      name: "makememe.ai",
+      programmingLanguage: "Python",
+      creator: { "@id": person["@id"] },
+      codeRepository: "https://github.com/joshbickett/makememe_ai",
+      sameAs: "https://www.producthunt.com/products/makememe-ai",
+    },
+  },
+  "/demos/makememe.jpg"
 );
 for (const post of posts) {
   const byline = [{ "@id": person["@id"] }];

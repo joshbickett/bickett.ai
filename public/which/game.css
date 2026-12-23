@@ -1,0 +1,251 @@
+main:has(.which-game) {
+  padding-top: 32px;
+}
+.which-heading,
+.which-bar,
+.which-scores,
+.which-scores span {
+  display: flex;
+  align-items: center;
+}
+.which-heading h1 {
+  padding-top: 0.14em;
+}
+.which-heading h1 span {
+  color: var(--red);
+}
+.which-heading img {
+  margin-left: 15px;
+  mix-blend-mode: multiply;
+  border-radius: 50%;
+}
+.which-scores {
+  margin-left: auto;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.which-scores div {
+  padding: 0 22px;
+}
+.which-scores div + div {
+  border-left: 1px solid var(--line);
+  padding-right: 4px;
+}
+.which-scores span {
+  gap: 6px;
+  font-size: 14px;
+  color: var(--soft);
+}
+.which-scores svg {
+  color: var(--red);
+}
+.which-scores strong {
+  display: block;
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.15;
+}
+.which-bar {
+  gap: 8px;
+  justify-content: space-between;
+  min-height: 42px;
+  margin: 16px 0 12px;
+  font-size: 18px;
+  letter-spacing: -0.02em;
+}
+.which-bar span {
+  color: var(--soft);
+  font-size: 15px;
+}
+.which-bar button {
+  padding: 10px 18px;
+  border: 0;
+  border-radius: 8px;
+  color: white;
+  background: var(--ink);
+  font: 600 15px/1.4 DM, sans-serif;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.which-bar button:hover {
+  background: var(--red);
+}
+.which-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.which-grid > div {
+  position: relative;
+  aspect-ratio: 3/2;
+  border-radius: 10px;
+  background: var(--line);
+}
+.which-grid button,
+.which-grid img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: inherit;
+  padding: 0;
+  background: transparent;
+  object-fit: cover;
+}
+.which-grid button {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  color: white;
+  opacity: 1;
+  -webkit-tap-highlight-color: transparent;
+}
+.which-grid button:enabled {
+  cursor: pointer;
+}
+.which-grid[aria-busy] img,
+.which-grid[aria-busy] span {
+  opacity: 0;
+}
+.which-grid span,
+.which-grid a {
+  position: absolute;
+  left: 10px;
+  top: 10px;
+  color: white;
+  background: rgba(20, 20, 18, 0.78);
+  border-radius: 5px;
+  min-width: 26px;
+  padding: 4px 7px;
+  font: 600 13px/18px DM, sans-serif;
+}
+.which-grid a {
+  top: auto;
+  bottom: 10px;
+  max-width: calc(100% - 20px);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 12px;
+  font-weight: 500;
+}
+.which-grid a:hover {
+  text-decoration: underline;
+}
+.which-grid .is-ai {
+  --result: #166348;
+}
+.which-grid .is-wrong {
+  --result: var(--red);
+}
+.which-grid :is(.is-ai, .is-wrong) button {
+  outline: 3px solid var(--result);
+  outline-offset: 1px;
+}
+.which-grid :is(.is-ai, .is-wrong) span {
+  background: var(--result);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .which-grid img {
+    transition: transform 0.22s ease;
+  }
+  .which-grid button:enabled:hover img {
+    transform: scale(1.045);
+  }
+}
+.which-about {
+  border-top: 1px solid var(--line);
+  margin-top: 32px;
+  padding-top: 24px;
+  font-size: 15px;
+  color: var(--soft);
+}
+.which-about p {
+  max-width: 72ch;
+  margin-bottom: 10px;
+}
+.which-about div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  font-size: 14px;
+  color: var(--red);
+}
+.which-about a:hover {
+  text-decoration: underline;
+}
+@media (max-width: 640px) {
+  main:has(.which-game) {
+    padding-top: 22px;
+  }
+  .which-heading h1 {
+    font-size: clamp(28px, 8.4vw, 44px);
+    white-space: nowrap;
+  }
+  .which-heading img {
+    width: 44px;
+    height: 44px;
+    margin-left: 6px;
+  }
+  .which-scores span {
+    font-size: 12px;
+    gap: 3px;
+  }
+  .which-scores strong {
+    font-size: 21px;
+  }
+  .which-scores div {
+    padding: 0 10px;
+  }
+  .which-scores div + div {
+    padding-right: 0;
+  }
+  .which-bar {
+    font-size: 15px;
+    margin: 10px 0;
+  }
+  .which-bar span {
+    font-size: 13px;
+  }
+  .which-bar button {
+    padding: 11px 12px;
+    font-size: 14px;
+  }
+  .which-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .which-grid > div {
+    aspect-ratio: 4/3;
+  }
+  .which-grid span,
+  .which-grid a {
+    top: 6px;
+    left: 6px;
+    font-size: 12px;
+    min-width: 22px;
+    padding: 2px 6px;
+  }
+  .which-grid a {
+    top: auto;
+    bottom: 6px;
+    max-width: calc(100% - 12px);
+    padding-block: 4px;
+  }
+  .which-about {
+    margin-top: 24px;
+    padding-top: 20px;
+  }
+}
+@media (max-width: 380px) {
+  .which-heading img {
+    width: 32px;
+    height: 32px;
+  }
+  .which-scores svg {
+    display: none;
+  }
+  .which-bar {
+    font-size: 14px;
+  }
+}
